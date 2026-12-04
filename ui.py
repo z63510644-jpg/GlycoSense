@@ -106,8 +106,15 @@ def render_assessment(txt, lang, demo_cases):
     with st.expander("✦ " + txt["demo"], expanded=False):
         st.caption(txt["demo_hint"])
         demo_names = list(demo_cases.keys())
+        demo_labels = {
+            "Lower indicator range": txt["demo_low"],
+            "Intermediate indicator range": txt["demo_mid"],
+            "Higher indicator range": txt["demo_high"],
+        }
         selected_demo = st.selectbox(
-            txt["select_demo"], [txt["none"]] + demo_names, key="demo_profile_choice"
+            txt["select_demo"], [txt["none"]] + demo_names,
+            format_func=lambda name: txt["none"] if name == txt["none"] else demo_labels.get(name, name),
+            key="demo_profile_choice",
         )
         if selected_demo == txt["none"]:
             st.session_state.loaded_demo_name = None
@@ -120,8 +127,7 @@ def render_assessment(txt, lang, demo_cases):
                 ("family_history", "input_family"), ("activity", "input_activity"),
                 ("smoking", "input_smoking"),
             ):
-                if source in profile:
-                    st.session_state[target] = profile[source]
+                st.session_state[target] = profile.get(source, INPUT_DEFAULTS[target])
             st.session_state.patient = profile
             st.session_state.demo_mode = True
             st.success(txt["demo_loaded"])
