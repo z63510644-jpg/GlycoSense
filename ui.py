@@ -109,8 +109,11 @@ def render_assessment(txt, lang, demo_cases):
         selected_demo = st.selectbox(
             txt["select_demo"], [txt["none"]] + demo_names, key="demo_profile_choice"
         )
-        if selected_demo != txt["none"]:
+        if selected_demo == txt["none"]:
+            st.session_state.loaded_demo_name = None
+        if selected_demo != txt["none"] and st.session_state.get("loaded_demo_name") != selected_demo:
             profile = dict(demo_cases[selected_demo])
+            st.session_state.loaded_demo_name = selected_demo
             for source, target in (
                 ("age", "input_age"), ("glucose", "input_glucose"), ("bmi", "input_bmi"),
                 ("systolic", "input_systolic"), ("diastolic", "input_diastolic"),
