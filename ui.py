@@ -63,25 +63,23 @@ def render_sidebar(txt):
         st.markdown("## ✦ GlycoSense")
         st.caption(txt["tagline"])
         st.divider()
-        page_options = [txt["assessment"], txt["results"]]
-        current_label = txt["assessment"] if st.session_state.page == "assessment" else txt["results"]
         selected_page = st.radio(
-            txt["navigation"], page_options, index=page_options.index(current_label),
-            key="navigation_choice",
+            txt["navigation"], ["assessment", "results"],
+            index=0 if st.session_state.page == "assessment" else 1,
+            format_func=lambda value: txt[value], key="navigation_choice",
         )
-        st.session_state.page = "assessment" if selected_page == txt["assessment"] else "results"
+        st.session_state.page = selected_page
         st.divider()
         st.markdown(f"**{txt['theme']}**")
-        theme = st.segmented_control(
-            txt["theme"], [txt["dark"], txt["light"]],
-            default=txt["dark"] if st.session_state.theme == "dark" else txt["light"],
-            label_visibility="collapsed", key="theme_choice",
+        theme = st.selectbox(
+            txt["theme"], ["dark", "light"],
+            index=0 if st.session_state.theme == "dark" else 1,
+            format_func=lambda value: txt[value], key="theme_choice",
+            label_visibility="collapsed",
         )
-        if theme:
-            new_theme = "dark" if theme == txt["dark"] else "light"
-            if new_theme != st.session_state.theme:
-                st.session_state.theme = new_theme
-                st.rerun()
+        if theme != st.session_state.theme:
+            st.session_state.theme = theme
+            st.rerun()
 
         language_options = [txt["language_en"], txt["language_ar"]]
         selected_language = st.selectbox(
