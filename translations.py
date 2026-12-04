@@ -35,7 +35,17 @@ T = {
 "risk_band":"Indicator band", "back":"Back to assessment", "score_breakdown":"Score contribution",
 "demo_loaded":"Demo profile loaded. You can edit any value before assessment.",
 "empty":"No assessment yet", "select_demo":"Choose a synthetic example", "none":"Select a demo profile",
-"minutes":"minutes/week", "reference":"Illustrative reference bands only; clinical interpretation depends on context."
+"minutes":"minutes/week", "reference":"Illustrative reference bands only; clinical interpretation depends on context.",
+"footer":"GlycoSense · Educational demonstration only · Not a medical diagnosis.",
+"navigation":"Navigation", "language_en":"English", "language_ar":"العربية",
+"welcome_caption":"Educational demonstration only · تجربة تعليمية فقط",
+"diastolic":"Diastolic blood pressure", "diastolic_label":"Diastolic BP",
+"validation_age":"Age must be between 18 and 120 years.",
+"validation_glucose":"Glucose must be between 40 and 600 mg/dL.",
+"validation_systolic":"Systolic blood pressure must be between 70 and 250 mmHg.",
+"validation_diastolic":"Diastolic blood pressure must be between 40 and 150 mmHg.",
+"validation_bp_order":"Diastolic pressure must be lower than systolic pressure.",
+"validation_generic":"Please correct the highlighted values."
 },
 "ar": {
 "brand":"GlycoSense", "tagline":"رؤية أوضح للمؤشرات الصحية",
@@ -73,6 +83,16 @@ T = {
 "risk_band":"نطاق المؤشرات", "back":"العودة إلى إدخال البيانات", "score_breakdown":"مساهمة المؤشرات",
 "demo_loaded":"تم تحميل الحالة التجريبية. يمكنك تعديل أي قيمة قبل التقييم.",
 "empty":"لا يوجد تقييم بعد", "select_demo":"اختر مثالًا افتراضيًا", "none":"اختر حالة تجريبية",
-"minutes":"دقيقة/أسبوع", "reference":"نطاقات توضيحية فقط؛ والتفسير الطبي يعتمد على السياق."
+"minutes":"دقيقة/أسبوع", "reference":"نطاقات توضيحية فقط؛ والتفسير الطبي يعتمد على السياق.",
+"footer":"GlycoSense · نموذج تعليمي فقط · ليس تشخيصًا طبيًا.",
+"navigation":"التنقل", "language_en":"English", "language_ar":"العربية",
+"welcome_caption":"تجربة تعليمية فقط · Educational demonstration only",
+"diastolic":"ضغط الدم الانبساطي", "diastolic_label":"الضغط الانبساطي",
+"validation_age":"يجب أن يكون العمر بين 18 و120 سنة.",
+"validation_glucose":"يجب أن يكون سكر الدم بين 40 و600 مجم/ديسيلتر.",
+"validation_systolic":"يجب أن يكون الضغط الانقباضي بين 70 و250 ملم زئبق.",
+"validation_diastolic":"يجب أن يكون الضغط الانبساطي بين 40 و150 ملم زئبق.",
+"validation_bp_order":"يجب أن يكون الضغط الانبساطي أقل من الضغط الانقباضي.",
+"validation_generic":"يرجى تصحيح القيم الموضحة."
 }
 }
