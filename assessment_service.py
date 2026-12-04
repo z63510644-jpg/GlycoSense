@@ -2,11 +2,21 @@ from __future__ import annotations
 
 def validate(data: dict) -> list[str]:
     errors = []
-    ranges = {"age": (18, 110), "glucose": (40, 500), "bmi": (10, 80), "systolic": (60, 260)}
+    ranges = {"age": (18, 120), "glucose": (40, 600), "bmi": (10, 80), "systolic": (70, 250)}
+    # Diastolic is optional for backward compatibility with existing callers,
+    # but the Streamlit assessment form always collects and validates it.
+    if "diastolic" in data:
+        ranges["diastolic"] = (40, 150)
     for key, (lo, hi) in ranges.items():
         value = data.get(key)
         if value is None or not lo <= float(value) <= hi:
             errors.append(key)
+    if "diastolic" in data and "systolic" in data:
+        try:
+            if float(data["diastolic"]) >= float(data["systolic"]):
+                errors.append("bp_order")
+        except (TypeError, ValueError):
+            errors.append("diastolic")
     if data.get("activity") not in ("low", "adequate"):
         errors.append("activity")
     return errors
